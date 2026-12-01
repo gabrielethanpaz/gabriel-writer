@@ -1626,6 +1626,114 @@
         /* ==========================================================================
            MEDIA QUERIES
            ========================================================================== */
+        /* ==========================================================================
+           COMPRAR E ENCOMENDAR
+           ========================================================================== */
+        .book-buy {
+            margin-top: var(--space-3);
+            padding-top: var(--space-3);
+            border-top: 1px solid var(--border-light);
+        }
+        .book-price {
+            display: block;
+            font-family: var(--font-serif);
+            font-size: var(--text-xl);
+            color: var(--text-main);
+            margin-bottom: var(--space-2);
+        }
+        .book-buy-links { display: flex; flex-wrap: wrap; gap: var(--space-1); }
+        .book-buy .btn-primary, .book-buy .btn-secondary {
+            padding: 12px 20px;
+            font-size: var(--text-xs);
+            letter-spacing: 1px;
+        }
+        .book-buy .btn-secondary { padding: 10px 18px; }
+
+        .order-dialog {
+            width: min(520px, calc(100% - 32px));
+            max-height: calc(100% - 32px);
+            margin: auto;
+            padding: var(--space-4);
+            border: 1px solid var(--border-strong);
+            border-radius: var(--radius-md);
+            background-color: var(--bg-secondary);
+            color: var(--text-main);
+            box-shadow: var(--shadow-lg);
+            cursor: auto;
+        }
+        .order-dialog::backdrop { background: rgba(0, 0, 0, 0.6); }
+        body:has(.order-dialog[open]) .cursor-dot, body:has(.order-dialog[open]) .cursor-outline { display: none; }
+        .order-dialog h3 {
+            font-size: var(--text-2xl);
+            color: var(--accent-primary);
+            margin-bottom: var(--space-2);
+            padding-right: var(--space-4);
+        }
+        .order-dialog .section-tag { margin-bottom: var(--space-1); }
+        .order-info {
+            font-size: var(--text-sm);
+            color: var(--text-muted);
+            line-height: 1.6;
+            margin-bottom: var(--space-3);
+        }
+        .order-close {
+            position: absolute;
+            top: var(--space-2);
+            right: var(--space-2);
+            width: 40px;
+            height: 40px;
+            border: none;
+            border-radius: var(--radius-full);
+            background: transparent;
+            color: var(--text-muted);
+            font-size: 28px;
+            line-height: 1;
+            cursor: pointer;
+        }
+        .order-close:hover { color: var(--accent-primary); background-color: var(--bg-tertiary); }
+        .order-form { display: grid; gap: var(--space-2); }
+        .order-form label {
+            display: grid;
+            gap: 6px;
+            font-family: var(--font-sans);
+            font-size: var(--text-xs);
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            color: var(--text-muted);
+        }
+        .order-form input, .order-form textarea {
+            width: 100%;
+            padding: 12px 14px;
+            font: inherit;
+            font-size: var(--text-md);
+            text-transform: none;
+            letter-spacing: normal;
+            font-weight: 400;
+            color: var(--text-main);
+            background-color: var(--bg-primary);
+            border: 1px solid var(--border-strong);
+            border-radius: var(--radius-sm);
+            cursor: text;
+        }
+        .order-form textarea { resize: vertical; }
+        .order-form input:focus, .order-form textarea:focus {
+            outline: 2px solid var(--accent-primary);
+            outline-offset: 1px;
+        }
+        .order-form .order-row { display: grid; grid-template-columns: 1fr 120px; gap: var(--space-2); }
+        .order-honey { position: absolute; left: -9999px; width: 1px; height: 1px; opacity: 0; }
+        .order-form button[type="submit"] { margin-top: var(--space-1); cursor: pointer; }
+        .order-form button[type="submit"]:disabled { opacity: 0.6; cursor: wait; }
+        .order-status { font-size: var(--text-sm); line-height: 1.5; min-height: 1.5em; }
+        .order-status.ok { color: var(--success); }
+        .order-status.error { color: var(--error); }
+        .order-dialog.sent .order-form > :not(.order-status) { display: none; }
+        @media (max-width: 480px) {
+            .order-dialog { padding: var(--space-3); }
+            .order-form .order-row { grid-template-columns: 1fr; }
+        }
+
         @media (max-width: 1340px) {
             nav.main-nav > ul { gap: var(--space-3); }
             nav.main-nav > ul > li > a { font-size: var(--text-xs); letter-spacing: 1px; }
@@ -2050,6 +2158,11 @@
                 <p>From the woods where he takes refuge to the seashore where he finds peace again, from the cruel portrait in “Seres Humanos” (Human Beings) to the indictment in “Pecúnia Venerada” (Worshipped Money), every text is an act of liberation.</p>
                 <p>I write because I have the freedom to choose the path on which to fight.</p>
                 <p>And this book is an invitation: let loose your reins too.</p>
+                <div class="book-buy">
+                    <div class="book-buy-links">
+                        <button type="button" class="btn-primary book-order-btn hover-target" data-book="De Rédeas Soltas">Order</button>
+                    </div>
+                </div>
             </div>
 
             <div class="masonry-item reveal">
@@ -2448,6 +2561,44 @@
         </div>
     </footer>
 
+    <!-- cms:encomenda -->
+    <dialog class="order-dialog" id="order-dialog" aria-labelledby="order-title" data-endpoint="https://formsubmit.co/ajax/gabriel.ethan.paz@protonmail.com" data-subject="Nova encomenda do site (inglês)" data-sending="Sending your order..." data-ok="Thank you! Your order has been sent. I will reply by email very soon." data-error="Your order could not be sent. Please check your connection and try again." data-reply="Thank you for your order! I have received it and will reply very soon with the total amount and how to pay.
+
+Gabriel Ethan Paz">
+        <button type="button" class="order-close" aria-label="Close">&times;</button>
+        <span class="section-tag">Direct order</span>
+        <h3 id="order-title">Order: <span class="order-book"></span></h3>
+        <p class="order-info">Fill in your details and send your order. I will then reply by email with the total amount (including shipping) and how to pay.</p>
+        <form class="order-form">
+            <input type="hidden" name="Livro">
+            <input type="hidden" name="Site" value="Inglês">
+            <label>Name
+                <input type="text" name="Nome" required maxlength="120" autocomplete="name">
+            </label>
+            <div class="order-row">
+                <label>Email
+                    <input type="email" name="email" required maxlength="160" autocomplete="email">
+                </label>
+                <label>Quantity
+                    <input type="number" name="Quantidade" required min="1" max="99" value="1">
+                </label>
+            </div>
+            <label>Phone (optional)
+                <input type="tel" name="Telefone" maxlength="40" autocomplete="tel">
+            </label>
+            <label>Delivery address
+                <textarea name="Morada" required rows="3" maxlength="400" autocomplete="street-address"></textarea>
+            </label>
+            <label>Message (optional)
+                <textarea name="Mensagem" rows="2" maxlength="1000" placeholder="For example, a dedication"></textarea>
+            </label>
+            <input type="text" name="_honey" class="order-honey" tabindex="-1" autocomplete="off" aria-hidden="true">
+            <button type="submit" class="btn-primary">Send order</button>
+            <p class="order-status" role="status" aria-live="polite"></p>
+        </form>
+    </dialog>
+    <!-- /cms:encomenda -->
+
     <script>
         document.addEventListener('DOMContentLoaded', () => {
 
@@ -2531,6 +2682,53 @@
                 window.addEventListener('resize', updateButtons);
                 updateButtons();
             });
+
+            /* ENCOMENDAS */
+            const orderDialog = document.getElementById('order-dialog');
+            if (orderDialog) {
+                const orderForm = orderDialog.querySelector('form');
+                const orderStatus = orderForm.querySelector('.order-status');
+                const orderSubmit = orderForm.querySelector('button[type="submit"]');
+                const setStatus = (text, kind) => {
+                    orderStatus.textContent = text;
+                    orderStatus.className = 'order-status' + (kind ? ' ' + kind : '');
+                };
+                document.querySelectorAll('.book-order-btn').forEach(btn => btn.addEventListener('click', () => {
+                    orderForm.reset();
+                    setStatus('');
+                    orderDialog.classList.remove('sent');
+                    orderForm.elements.Livro.value = btn.dataset.book;
+                    orderDialog.querySelector('.order-book').textContent = btn.dataset.book;
+                    orderDialog.showModal();
+                }));
+                orderDialog.querySelector('.order-close').addEventListener('click', () => orderDialog.close());
+                orderDialog.addEventListener('click', e => { if (e.target === orderDialog) orderDialog.close(); });
+                orderForm.addEventListener('submit', async e => {
+                    e.preventDefault();
+                    if (orderForm.elements._honey.value) return;
+                    const data = Object.fromEntries(new FormData(orderForm));
+                    data._subject = orderDialog.dataset.subject + ': ' + data.Livro;
+                    data._template = 'table';
+                    if (orderDialog.dataset.reply) data._autoresponse = orderDialog.dataset.reply;
+                    orderSubmit.disabled = true;
+                    setStatus(orderDialog.dataset.sending);
+                    try {
+                        const res = await fetch(orderDialog.dataset.endpoint, {
+                            method: 'POST',
+                            headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+                            body: JSON.stringify(data)
+                        });
+                        const out = await res.json().catch(() => ({}));
+                        if (!res.ok || String(out.success) !== 'true') throw new Error(out.message || res.status);
+                        orderDialog.classList.add('sent');
+                        setStatus(orderDialog.dataset.ok, 'ok');
+                    } catch (err) {
+                        setStatus(orderDialog.dataset.error, 'error');
+                    } finally {
+                        orderSubmit.disabled = false;
+                    }
+                });
+            }
 
             window.addEventListener('scroll', () => {
                 if (window.scrollY > 50) header.classList.add('scrolled');

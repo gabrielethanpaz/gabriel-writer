@@ -9,7 +9,10 @@
         "capa": "assets/images/capa-de-redeas-soltas.jpg",
         "capa_alt": "Capa do livro De Rédeas Soltas",
         "capa_largura": 610,
-        "capa_altura": 952
+        "capa_altura": 952,
+        "preco": "",
+        "encomenda": true,
+        "lojas": []
       },
       {
         "titulo": "Da Simplicidade de um Monte",
@@ -19,7 +22,10 @@
         "capa": "assets/images/capa-da-simplicidade-de-um-monte.jpg",
         "capa_alt": "Capa do livro Da simplicidade de um monte",
         "capa_largura": 427,
-        "capa_altura": 640
+        "capa_altura": 640,
+        "preco": "",
+        "encomenda": false,
+        "lojas": []
       },
       {
         "titulo": "Impedidos de Amar",
@@ -29,7 +35,10 @@
         "capa": "/assets/images/uploads/impedidos-de-amar-gabriel-ethan-paz-capa-150x220mm.webp",
         "capa_alt": "Capa do livro Impedidos de Amar",
         "capa_largura": 1091,
-        "capa_altura": 1600
+        "capa_altura": 1600,
+        "preco": "",
+        "encomenda": false,
+        "lojas": []
       },
       {
         "titulo": "A Última Transgressão",
@@ -39,7 +48,10 @@
         "capa": "assets/images/capa-a-ultima-transgressao.jpg",
         "capa_alt": "Capa do livro A última transgressão",
         "capa_largura": 427,
-        "capa_altura": 640
+        "capa_altura": 640,
+        "preco": "",
+        "encomenda": false,
+        "lojas": []
       }
     ],
     "antologias": [
@@ -85,7 +97,10 @@
         "capa": "assets/images/capa-de-redeas-soltas.jpg",
         "capa_alt": "Cover of the book De Rédeas Soltas",
         "capa_largura": 610,
-        "capa_altura": 952
+        "capa_altura": 952,
+        "preco": "",
+        "encomenda": true,
+        "lojas": []
       },
       {
         "titulo": "Da Simplicidade de um Monte",
@@ -95,7 +110,10 @@
         "capa": "assets/images/capa-da-simplicidade-de-um-monte.jpg",
         "capa_alt": "Cover of the book Da Simplicidade de um Monte",
         "capa_largura": 427,
-        "capa_altura": 640
+        "capa_altura": 640,
+        "preco": "",
+        "encomenda": false,
+        "lojas": []
       },
       {
         "titulo": "Impedidos de Amar",
@@ -105,7 +123,10 @@
         "capa": "/assets/images/uploads/impedidos-de-amar-gabriel-ethan-paz-capa-150x220mm.webp",
         "capa_alt": "Cover of the book Impedidos de Amar",
         "capa_largura": 1091,
-        "capa_altura": 1600
+        "capa_altura": 1600,
+        "preco": "",
+        "encomenda": false,
+        "lojas": []
       },
       {
         "titulo": "A Última Transgressão",
@@ -115,7 +136,10 @@
         "capa": "assets/images/capa-a-ultima-transgressao.jpg",
         "capa_alt": "Cover of the book A Última Transgressão",
         "capa_largura": 427,
-        "capa_altura": 640
+        "capa_altura": 640,
+        "preco": "",
+        "encomenda": false,
+        "lojas": []
       }
     ],
     "antologias": [

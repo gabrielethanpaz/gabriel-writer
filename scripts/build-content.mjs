@@ -15,7 +15,7 @@ const root = fileURLToPath(new URL('..', import.meta.url));
 const read = (f) => readFileSync(root + f, 'utf8').replace(/\r\n/g, '\n');
 const crlf = (f) => readFileSync(root + f, 'utf8').includes('\r\n');
 const content = Object.fromEntries(['inicio', 'biografia', 'obras'].map((n) => [n, JSON.parse(read(`content/${n}.json`))]));
-const shared = Object.fromEntries(['textos', 'galeria', 'videos', 'imprensa', 'entrevistas'].map((n) => [n, JSON.parse(read(`content/${n}.json`))]));
+const shared = Object.fromEntries(['textos', 'galeria', 'videos', 'imprensa', 'entrevistas', 'encomendas'].map((n) => [n, JSON.parse(read(`content/${n}.json`))]));
 
 const pages = [
   { lang: 'pt', file: 'index.html', base: '' },
@@ -106,6 +106,47 @@ function youtubeId(value, what) {
   return id;
 }
 
+// The fixed words of the "Comprar" buttons and the order form
+const orderWords = {
+  pt: {
+    order: 'Encomendar', buyAt: 'Comprar em', newWindow: 'abre noutra janela', tag: 'Encomenda direta',
+    name: 'Nome', email: 'Email', phone: 'Telefone (opcional)', quantity: 'Quantidade', address: 'Morada de envio',
+    message: 'Mensagem (opcional)', messageHint: 'Por exemplo, uma dedicatória', send: 'Enviar encomenda', close: 'Fechar',
+    sending: 'A enviar a encomenda...', error: 'Não foi possível enviar a encomenda. Verifique a ligação e tente novamente.',
+    subject: 'Nova encomenda do site',
+  },
+  en: {
+    order: 'Order', buyAt: 'Buy at', newWindow: 'opens in a new window', tag: 'Direct order',
+    name: 'Name', email: 'Email', phone: 'Phone (optional)', quantity: 'Quantity', address: 'Delivery address',
+    message: 'Message (optional)', messageHint: 'For example, a dedication', send: 'Send order', close: 'Close',
+    sending: 'Sending your order...', error: 'Your order could not be sent. Please check your connection and try again.',
+    subject: 'Nova encomenda do site (inglês)',
+  },
+};
+// where orders are sent: an email address, or the code FormSubmit gives in place of it
+const orderEmail = () => String(shared.encomendas.email ?? '').trim();
+
+// the price, store links and order button under a book, if it has any
+function buyBlock(b, l, title) {
+  const w = orderWords[l];
+  const stores = (b.lojas ?? []).filter((s) => has(s?.nome) && has(s?.link));
+  const order = b.encomenda === true && orderEmail() !== '';
+  if (!has(b.preco) && !stores.length && !order) return [];
+  const buttons = [];
+  if (order) buttons.push(`                        <button type="button" class="btn-primary book-order-btn hover-target" data-book="${escape(title.replace(/\*/g, '').trim())}">${w.order}</button>`);
+  for (const s of stores) {
+    const link = s.link.trim();
+    if (!/^https?:\/\//i.test(link)) throw new Error(`Store link of ${title} must start with https:// (${link})`);
+    buttons.push(`                        <a href="${escape(link)}" target="_blank" rel="noopener noreferrer" class="btn-secondary hover-target" aria-label="${escape(`${w.buyAt} ${s.nome.trim()} (${w.newWindow})`)}">${inline(s.nome)}</a>`);
+  }
+  return [
+    `                <div class="book-buy">`,
+    ...(has(b.preco) ? [`                    <span class="book-price">${inline(b.preco)}</span>`] : []),
+    ...(buttons.length ? [`                    <div class="book-buy-links">`, ...buttons, `                    </div>`] : []),
+    `                </div>`,
+  ];
+}
+
 // Single elements, found by their opening tag: [opening tag, closing tag, render(lang data)]
 const elements = [
   ['<h1 class="hero-title">', '</h1>', (c, l) => inline(need(c.inicio.titulo, `${l} hero title`), 'span')],
@@ -116,6 +157,45 @@ const elements = [
 
 // Blocks between <!-- cms:name --> and <!-- /cms:name --> lines
 const blocks = {
+  // the order form, opened by the "Encomendar" buttons; orders are emailed through formsubmit.co
+  encomenda: (c, l) => {
+    const e = shared.encomendas;
+    const w = orderWords[l];
+    if (!orderEmail() || !(c.obras.livros ?? []).some((b) => b.encomenda === true)) return '';
+    const data = {
+      endpoint: `https://formsubmit.co/ajax/${encodeURIComponent(orderEmail()).replace(/%40/g, "@")}`,
+      subject: w.subject,
+      sending: w.sending,
+      ok: need(tr(e, 'sucesso', l), `${l} order sent message`).trim(),
+      error: w.error,
+      reply: String(tr(e, 'resposta', l) ?? '').trim(),
+    };
+    const attrs = Object.entries(data).map(([k, v]) => ` data-${k}="${escape(v)}"`).join('');
+    const field = (label, input) => [`            <label>${label}`, `                ${input}`, `            </label>`];
+    return [
+      `    <dialog class="order-dialog" id="order-dialog" aria-labelledby="order-title"${attrs}>`,
+      `        <button type="button" class="order-close" aria-label="${w.close}">&times;</button>`,
+      `        <span class="section-tag">${w.tag}</span>`,
+      `        <h3 id="order-title">${w.order}: <span class="order-book"></span></h3>`,
+      ...paragraphs(tr(e, 'informacao', l)).map((p) => `        <p class="order-info">${inline(p)}</p>`),
+      `        <form class="order-form">`,
+      `            <input type="hidden" name="Livro">`,
+      `            <input type="hidden" name="Site" value="${l === 'pt' ? 'Português' : 'Inglês'}">`,
+      ...field(w.name, `<input type="text" name="Nome" required maxlength="120" autocomplete="name">`),
+      `            <div class="order-row">`,
+      ...field(w.email, `<input type="email" name="email" required maxlength="160" autocomplete="email">`).map((s) => '    ' + s),
+      ...field(w.quantity, `<input type="number" name="Quantidade" required min="1" max="99" value="1">`).map((s) => '    ' + s),
+      `            </div>`,
+      ...field(w.phone, `<input type="tel" name="Telefone" maxlength="40" autocomplete="tel">`),
+      ...field(w.address, `<textarea name="Morada" required rows="3" maxlength="400" autocomplete="street-address"></textarea>`),
+      ...field(w.message, `<textarea name="Mensagem" rows="2" maxlength="1000" placeholder="${w.messageHint}"></textarea>`),
+      `            <input type="text" name="_honey" class="order-honey" tabindex="-1" autocomplete="off" aria-hidden="true">`,
+      `            <button type="submit" class="btn-primary">${w.send}</button>`,
+      `            <p class="order-status" role="status" aria-live="polite"></p>`,
+      `        </form>`,
+      `    </dialog>`,
+    ].join('\n');
+  },
   destaque: (c, l, base) => {
     const path = need(c.inicio.capa_completa, `${l} hero cover`);
     const size = imageSize(path);
@@ -156,6 +236,7 @@ const blocks = {
         `                <span class="book-category">${inline(need(b.categoria, `${l} category of ${title}`))}</span>`,
         `                <h3>${inline(title)}</h3>`,
         ...needParagraphs(b.sinopse, `${l} synopsis of ${title}`).map((p) => `                <p>${inline(p)}</p>`),
+        ...buyBlock(b, l, title),
         `            </div>`,
       );
       return lines.join('\n');

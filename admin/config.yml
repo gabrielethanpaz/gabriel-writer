@@ -154,6 +154,30 @@ collections:
               - { name: capa_alt, label: Descrição da capa, widget: string, i18n: true, hint: Para leitores de ecrã e Google. }
               - { name: capa_largura, label: Largura da capa, widget: hidden, i18n: duplicate }
               - { name: capa_altura, label: Altura da capa, widget: hidden, i18n: duplicate }
+              - name: preco
+                label: Preço
+                widget: string
+                i18n: duplicate
+                required: false
+                hint: Por exemplo 16,00 €. Deixe vazio para não mostrar.
+              - name: encomenda
+                label: Mostrar o botão «Encomendar»
+                widget: boolean
+                i18n: duplicate
+                required: false
+                default: false
+                hint: O leitor preenche um pequeno formulário e a encomenda chega-lhe por email (ver «Encomendas»).
+              - name: lojas
+                label: Comprar nas livrarias
+                label_singular: Livraria
+                widget: list
+                i18n: duplicate
+                required: false
+                summary: '{{fields.nome}}'
+                hint: Um botão por livraria ou loja online onde o livro está à venda.
+                fields:
+                  - { name: nome, label: Nome da livraria, widget: string, hint: Por exemplo Bertrand ou Wook. }
+                  - { name: link, label: Link do livro na livraria, widget: string, pattern: ['^https?://', 'O link tem de começar por https://'] }
           - name: antologias
             label: Antologias e colaborações
             widget: list
@@ -317,3 +341,19 @@ collections:
               - { name: link, label: Link da entrevista, widget: string, required: false }
               - { name: botao_pt, label: Texto do botão (PT), widget: string, required: false, hint: Por exemplo Ler entrevista completa. }
               - { name: botao_en, label: Texto do botão (EN), widget: string, required: false }
+
+      - name: encomendas
+        label: Encomendas (formulário)
+        file: content/encomendas.json
+        i18n: false
+        fields:
+          - name: email
+            label: Email que recebe as encomendas
+            widget: string
+            hint: "As encomendas feitas no site chegam a este email. Na primeira encomenda chega um email da FormSubmit para ativar: basta clicar em «Activate Form»."
+          - { name: informacao_pt, label: Texto do formulário (PT), widget: text, required: false, hint: "Aparece por cima do formulário. Por exemplo, como paga e quanto custam os portes." }
+          - { name: informacao_en, label: Texto do formulário (EN), widget: text, required: false }
+          - { name: sucesso_pt, label: Mensagem depois de enviar (PT), widget: string }
+          - { name: sucesso_en, label: Mensagem depois de enviar (EN), widget: string }
+          - { name: resposta_pt, label: Resposta automática por email ao leitor (PT), widget: text, required: false, hint: Deixe vazio para não enviar resposta automática. }
+          - { name: resposta_en, label: Resposta automática por email ao leitor (EN), widget: text, required: false }
