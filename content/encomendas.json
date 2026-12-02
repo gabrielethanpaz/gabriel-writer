@@ -1,9 +1,9 @@
 {
   "email": "gabriel.ethan.paz@protonmail.com",
-  "informacao_pt": "Preencha os seus dados e envie a encomenda. Posteriormente receberá um email com o valor total (incluindo os portes de envio) e a forma de pagamento.",
-  "informacao_en": "Please fill in your details and submit your order. You will then receive an email stating the total amount (including postage) and the payment method.",
-  "sucesso_pt": "Obrigado! A sua encomenda foi enviada.",
-  "sucesso_en": "Thank you! Your order has been sent.",
-  "resposta_pt": "Obrigado pela sua encomenda! Recebi o seu pedido e tratar do envio com a maior brevidade possivel.\n\nGabriel Ethan Paz",
-  "resposta_en": "Thank you for your order! I have received your order and will arrange for it to be dispatched as soon as possible.\n\nGabriel Ethan Paz"
+  "informacao_pt": "Preencha os seus dados e envie a encomenda. Posteriormente receberá um email com o valor total (incluindo os portes de envio) e a forma de pagamento. A obra \"Impedidos de Amar\" em pré-lançamento só será remetida a partir de 15 de dezembro.",
+  "informacao_en": "Please fill in your details and submit your order. You will then receive an email stating the total amount (including postage) and the payment method. As the work \"Impedidos de Amar\" is in a pre-release phase, it will only be dispatched starting December 15th.",
+  "sucesso_pt": "Obrigado! A sua encomenda foi registada.",
+  "sucesso_en": "Thank you! Your order has been registered.",
+  "resposta_pt": "Obrigado pela sua encomenda! Recebi o seu pedido e irei tratar do envio. A obra \"Impedidos de Amar\" em pré-lançamento só será remetida a partir de 15 de dezembro.\n\nGabriel Ethan Paz",
+  "resposta_en": "Thank you for your order! I have received it and will take care of the shipment. As the work \"Impedidos de Amar\" is in a pre-release phase, it will only be dispatched starting December 15th.\n\nGabriel Ethan Paz"
 }
